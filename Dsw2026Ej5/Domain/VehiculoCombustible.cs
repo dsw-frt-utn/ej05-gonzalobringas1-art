@@ -8,6 +8,7 @@ public class VehiculoCombustible: Vehiculo
 {
     private double kilometrosPorLitro;
     private double litrosExtra;
+    private double consumoTotal;
 
     public VehiculoCombustible(string patente, string marca, string modelo, int anio, double capacidadCarga, 
         Sucursal sucursal, double kilometrosPorLitro, double litrosExtra) : base(VehiculoTipo.Combustible, patente, marca, modelo, anio, capacidadCarga, sucursal)
@@ -15,6 +16,7 @@ public class VehiculoCombustible: Vehiculo
         this.kilometrosPorLitro = kilometrosPorLitro;
         this.litrosExtra = litrosExtra;
     }
+
 
     public double GetKilometrosPorLitro()
     {
@@ -28,6 +30,14 @@ public class VehiculoCombustible: Vehiculo
 
     public override double CalcularConsumo(double kilometros)
     {
-        return kilometros * kilometrosPorLitro;
+        double consumoTotal = kilometros / kilometrosPorLitro;
+        int antiguedad = 2026 - this.GetAnio();
+       if (antiguedad > 5)
+        {
+            double extra = (kilometros / 15.0) * litrosExtra;
+            consumoTotal += extra;
+        }
+        return consumoTotal;
+
     }
 }
